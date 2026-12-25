@@ -1,0 +1,41 @@
+# Skills pool for ATS keyword tailoring (docs/ats-keywords.md).
+# FICTIONAL EXAMPLE. Copy to profile/skills_pool.yml and replace with your own.
+#
+# ONLY skills that appear in your own resumes: the Skills sections of the
+# .tex sources in resume_tailoring.tex_dir (search.yml), the tech named in
+# project headers, a few tools named in bullets, and Skills group labels that
+# are themselves skills. `python -m jobbot.ats_keywords pool-check` proves
+# every entry traces to those sources.
+#
+# Aliases are OTHER NAMES FOR THE SAME SKILL, never "related" skills.
+# case_sensitive: only the exact case counts (the word is ordinary otherwise).
+# context: only counts in a list next to another skill (R, C, Spark...).
+# category: language | web | ml | infra | data | research
+#
+# Changing this file changes what can be written on your resume. Review it.
+version: 1
+reviewed: 2026-01-01
+skills:
+  # --- languages -----------------------------------------------------------
+  - {name: Python, aliases: [Python3, Python 3], category: language}
+  - {name: TypeScript, category: language}
+  - {name: SQL, category: language}
+
+  # --- web / backend -------------------------------------------------------
+  - {name: React, aliases: [React.js, ReactJS], category: web, case_sensitive: true}
+  - {name: FastAPI, category: web}
+
+  # --- ML / AI ---------------------------------------------------------------
+  - {name: Machine Learning, aliases: [ML], category: ml}
+  - {name: PyTorch, category: ml}
+  - {name: LLMs, aliases: [LLM, large language models, large language model], category: ml}
+  - {name: LangChain, category: ml}
+  - {name: OpenAI API, category: ml}
+
+  # --- infrastructure ------------------------------------------------------
+  - {name: AWS, aliases: [Amazon Web Services], category: infra}
+  - {name: Docker, category: infra}
+  - {name: Spark, aliases: [Apache Spark], category: infra, case_sensitive: true, context: true}
+
+  # --- data ----------------------------------------------------------------
+  - {name: PostgreSQL, aliases: [Postgres], category: data}

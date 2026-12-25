@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  TEMPLATE: the full nightly run (python -m jobbot.orchestrator run):
+  discover, apply through BrowserOS neo, verify, notify, brief.
+  Install this OR com.example.nightjar.nightly.plist, not both.
+
+  It ships in PREPARE mode: every form is filled and saved, nothing is
+  submitted. Read a night or two of out/applications/pdfs/DRYRUN-*-answers.json
+  first, then change "prepare" to "clean" below (docs/overnight-setup.md,
+  "Roll it out in stages").
+
+  INSTALL (from the repo root; replaces every REPLACE_ME_REPO with its path):
+
+    mkdir -p out/logs        # launchd does not create the log folder
+    LABEL=com.example.nightjar.orchestrator
+    sed "s#REPLACE_ME_REPO#$(pwd)#g" deploy/launchd/$LABEL.plist > ~/Library/LaunchAgents/$LABEL.plist
+    launchctl load ~/Library/LaunchAgents/$LABEL.plist
+
+  CHECK:     launchctl list | grep nightjar
+  RUN NOW:   launchctl start com.example.nightjar.orchestrator
+  PROGRESS:  .venv/bin/python -m jobbot.orchestrator status
+  UNINSTALL: launchctl unload ~/Library/LaunchAgents/com.example.nightjar.orchestrator.plist
+
+  Needs: BrowserOS neo running and signed in, Claude Code signed in (the
+  agent sessions use its login and claude.ai connectors), the Mac awake for
+  the whole run (launchd cannot wake it: schedule a wake with
+  `sudo pmset repeat wakeorpoweron MTWRFSU 03:25:00`). Run
+  `.venv/bin/python -m jobbot.orchestrator.smoke` once before installing.
+  Use exactly one scheduler for the orchestrator.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.example.nightjar.orchestrator</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>REPLACE_ME_REPO/.venv/bin/python</string>
+        <string>-m</string>
+        <string>jobbot.orchestrator</string>
+        <string>run</string>
+        <string>--mode</string>
+        <string>prepare</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>REPLACE_ME_REPO</string>
+
+    <!-- 03:30 local, so a long night finishes by morning. Change to taste. -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>3</integer>
+        <key>Minute</key>
+        <integer>30</integer>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <!-- launchd hands jobs a minimal PATH. The claude CLI (Agent SDK
+             sessions) and latexmk (resume tailoring) live outside it.
+             Add the directory `which claude` prints if it is not here. -->
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/Library/TeX/texbin</string>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>REPLACE_ME_REPO/out/logs/orchestrator.launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>REPLACE_ME_REPO/out/logs/orchestrator.launchd.err.log</string>
+
+    <!-- Background throttles I/O and can stall a browser-driven run. -->
+    <key>ProcessType</key>
+    <string>Interactive</string>
+</dict>
+</plist>

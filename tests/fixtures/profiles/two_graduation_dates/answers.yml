@@ -1,0 +1,68 @@
+# TEST FIXTURE (tests/profiles.py): a fictional U.S. permanent resident who can
+# finish a semester early on AP credit. Full-time applications state the
+# earliest graduation (December 2027); internship applications state the
+# planned one (May 2028), which keeps them enrolled after a summer internship.
+# Each kind uploads its own resume. The degree START is the same for both.
+
+identity:
+  first_name: "Riley"
+  middle_name: "Ann"
+  last_name: "Parker"
+  full_name: "Riley Ann Parker"
+  legal_full_name: "Riley Ann Parker"
+  preferred_name: "Riley"
+  email: "riley.parker@example.com"
+  phone: "+1 (555) 010-0321"
+  phone_digits: "5550100321"
+  location_city: "Chicago"
+  location_state: "IL"
+  location_country: "United States"
+  linkedin: "https://www.linkedin.com/in/example-riley-parker"
+  github: "https://github.com/example-riley"
+
+education:
+  school: "Example State University"
+  degree: "Bachelor of Science"
+  major: "Computer Science"
+  field_of_study_single: "Computer Science"
+  field_of_study_fallbacks: ["Computer Science", "Computer Engineering", "Engineering", "Mathematics"]
+  start_month: "September"
+  start_year: "2024"
+  graduation_month: "May"
+  graduation_year: "2028"
+  earliest_graduation: "December 2027"
+  currently_enrolled: true
+
+work_authorization:
+  US:
+    status: "permanent_resident"
+    citizen: false
+    permanent_resident: true
+    authorized_to_work: true
+    authorized_any_employer: true
+    require_sponsorship_now: false
+    require_sponsorship_future: false
+    collapsed_now_or_future: "No"
+    visa_status: "U.S. permanent resident (green card holder); no sponsorship required"
+    security_clearance: false
+    us_person: true
+
+citizenship:
+  countries: ["Mexico"]
+  previous: []
+
+preferences:
+  current_company: ""
+  current_occupation: "Student"
+  willing_to_relocate: true
+
+extended:
+  further_education_plans:
+    full_time: "No further education planned"
+    internship: "I will return to school to finish my degree after the internship"
+
+consents:
+  background_check: true
+
+never_auto_answer:
+  - desired salary / compensation expectations

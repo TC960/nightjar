@@ -1,0 +1,24 @@
+# Core skills: NEVER removed from any tailored resume (docs/ats-keywords.md §3).
+# FICTIONAL EXAMPLE. Copy to profile/skills_core.yml and edit.
+#
+# Every Skills item that names one of these (by pool name or alias, e.g.
+# "AWS (Lambda, S3)" -> AWS) stays on every tailored resume. Everything else
+# in a Skills section is OPTIONAL: with ATS_KEYWORDS_SWAP on, an optional
+# skill the posting does not mention may make room for a pool skill the
+# posting does ask for.
+#
+# Names are skills_pool.yml names. Edit freely. A name that is not in the
+# pool is ignored and logged. A missing file means every skill is core
+# (nothing is ever dropped).
+#
+# A deterministic starting point: python -m jobbot.ats_keywords core-propose
+#   (a) every pool skill listed in the Skills section of at least 3/4 of your
+#       resume sources, plus
+#   (b) the first 2 items of each Skills group of the full-time base resume.
+version: 1
+core:
+  - Python
+  - TypeScript
+  - SQL
+  - PyTorch
+  - AWS

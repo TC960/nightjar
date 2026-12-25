@@ -1,0 +1,19 @@
+# TEST FIXTURE: see answers.yml. US only, new-grad roles and internships.
+countries:
+  US:
+    job_types: [newgrad, internship]
+    role_domains: [SWE, AI, DSAE]
+
+application_profiles:
+  full_time:
+    expected_graduation: "May 2028"
+    returning_to_school: false
+    start_date: "July 2028"
+    resume_pdf: "resumes/resume.pdf"
+  internship:
+    expected_graduation: "May 2028"
+    returning_to_school: true
+    start_date: "Summer 2027"
+    resume_pdf: "resumes/resume-intern.pdf"
+
+apply_profiles: [full_time, internship]

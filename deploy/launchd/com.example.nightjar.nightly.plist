@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  TEMPLATE: nightly discovery and ranking only (deploy/nightly.sh).
+  Submits nothing. Use this if you apply by hand from the ranked queue; use
+  com.example.nightjar.orchestrator.plist instead for the full run.
+  Install only one of the two.
+
+  INSTALL (from the repo root; replaces every REPLACE_ME_REPO with its path):
+
+    mkdir -p out/logs        # launchd does not create the log folder
+    LABEL=com.example.nightjar.nightly
+    sed "s#REPLACE_ME_REPO#$(pwd)#g" deploy/launchd/$LABEL.plist > ~/Library/LaunchAgents/$LABEL.plist
+    launchctl load ~/Library/LaunchAgents/$LABEL.plist
+
+  CHECK:     launchctl list | grep nightjar
+  RUN NOW:   launchctl start com.example.nightjar.nightly
+  LOGS:      out/logs/nightly-YYYY-MM-DD.log (and the two launchd logs below)
+  UNINSTALL: launchctl unload ~/Library/LaunchAgents/com.example.nightjar.nightly.plist
+
+  Run `bash deploy/nightly.sh` by hand once first: a scheduled job that fails
+  every night is worse than none. Keep the repo out of ~/Desktop, ~/Documents
+  and ~/Downloads (launchd gets "Operation not permitted" there). launchd
+  cannot wake a sleeping Mac; it runs the job late, on the next wake.
+  See docs/overnight-setup.md.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.example.nightjar.nightly</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>REPLACE_ME_REPO/deploy/nightly.sh</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>REPLACE_ME_REPO</string>
+
+    <!-- 06:00 local. Change to taste. -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>6</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <!-- launchd hands jobs a minimal PATH. latexmk (resume tailoring)
+             lives outside it. -->
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/Library/TeX/texbin</string>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>REPLACE_ME_REPO/out/logs/nightly.launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>REPLACE_ME_REPO/out/logs/nightly.launchd.err.log</string>
+
+    <key>ProcessType</key>
+    <string>Background</string>
+</dict>
+</plist>

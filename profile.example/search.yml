@@ -1,0 +1,61 @@
+# search.yml: what the pipeline looks for and how each kind of job is applied to.
+# FICTIONAL EXAMPLE. Copy to profile/search.yml and edit (ONBOARDING.md asks).
+
+# Countries to search, and which jobs to keep in each. Supported: US, UK.
+# job_types: newgrad (full-time, early career) | internship
+# role_domains: SWE (software) | AI (ML / AI engineering and research)
+#               DSAE (data science, analytics, data engineering) | Quant
+# Every country here needs a matching block in answers.yml work_authorization.
+countries:
+  US:
+    job_types: [newgrad, internship]
+    role_domains: [SWE, AI, DSAE]
+
+# How each kind of application is filled. Every slice row carries one of these,
+# and the form and the resume must say the same graduation date. The degree
+# START date (answers.yml education.start_month / start_year) is the same for
+# every profile; only the end date may differ.
+application_profiles:
+  full_time:
+    expected_graduation: "December 2027"
+    returning_to_school: false
+    start_date: "January 2028"               # the normal new-grad start
+    earliest_start_date: "2028-01-10"        # an exact date, for date pickers
+    resume_pdf: "resumes/resume.pdf"         # relative to this folder
+  internship:
+    expected_graduation: "December 2027"     # still enrolled: the internship is the summer before
+    returning_to_school: true
+    start_date: "Summer 2027"
+    earliest_start_date: "2027-05-24"
+    resume_pdf: "resumes/resume-intern.pdf"
+
+# Other documents a form may require. Leave empty to park those forms.
+documents:
+  transcript_pdf: ""             # e.g. documents/transcript.pdf (relative to this folder); uploaded only where required
+
+# Which of the profiles above to actually apply with (drop "internship" to go
+# full-time only).
+apply_profiles: [full_time, internship]
+
+limits:
+  max_applications_per_run: 25   # per night
+  max_posting_age_days: 14       # skip postings older than this
+  max_apps_per_company: 2        # per company...
+  company_cap_days: 30           # ...per this many days
+  score_threshold: 50            # ranker score (0-100) a job needs to be queued
+
+# Companies or title phrases you never want (also editable later in
+# profile/do_not_apply.jsonl).
+never_apply:
+  companies: []
+  title_phrases: ["senior", "staff", "principal"]
+
+# Optional: rebuild the resume's Skills section per posting to front-load the
+# skills it asks for, under strict format gates (docs/ats-keywords.md). Needs a
+# LaTeX resume and profile/skills_pool.yml. Off unless enabled is true.
+resume_tailoring:
+  enabled: false
+  tex_dir: ~/resume                  # LaTeX sources; only ever read
+  sources: {full_time: resume.tex, internship: resume-intern.tex}
+  variants: []
+  # graduation_text: {internship: "Expected December 2027"}

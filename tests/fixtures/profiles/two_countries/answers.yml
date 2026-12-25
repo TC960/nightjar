@@ -1,0 +1,79 @@
+# TEST FIXTURE (tests/profiles.py): a fictional U.S. citizen who applies in the
+# US and, for new-grad roles only, in the UK, where they hold no right to work
+# and would need an employer-sponsored visa. Employed part-time while
+# studying. Tests use it for per-country answers: a UK form must never get
+# the US answers, and the reverse.
+
+identity:
+  first_name: "Casey"
+  middle_name: ""
+  last_name: "Morgan"
+  full_name: "Casey Morgan"
+  legal_full_name: "Casey Morgan"
+  preferred_name: "Casey"
+  email: "casey.morgan@example.com"
+  phone: "+1 (555) 010-0789"
+  phone_digits: "5550100789"
+  location_city: "Boston"
+  location_state: "MA"
+  location_country: "United States"
+  linkedin: "https://www.linkedin.com/in/example-casey-morgan"
+  github: "https://github.com/example-casey"
+
+education:
+  school: "Example Institute of Technology"
+  degree: "Bachelor of Science"
+  major: "Computer Science"
+  field_of_study_single: "Computer Science"
+  field_of_study_fallbacks: ["Computer Science", "Computer Engineering", "Mathematics"]
+  start_month: "September"
+  start_year: "2023"
+  graduation_month: "December"
+  graduation_year: "2027"
+  currently_enrolled: true
+
+work_authorization:
+  US:
+    status: "citizen"
+    citizen: true
+    permanent_resident: false
+    authorized_to_work: true
+    authorized_any_employer: true
+    require_sponsorship_now: false
+    require_sponsorship_future: false
+    collapsed_now_or_future: "No"
+    visa_status: "U.S. citizen; no visa sponsorship required"
+    security_clearance: false
+    clearance_eligible: true
+    us_person: true
+  UK:
+    status: "none"                     # no UK status: would need a visa
+    citizen: false
+    permanent_resident: false
+    authorized_to_work: false
+    authorized_any_employer: false
+    require_sponsorship_now: true
+    require_sponsorship_future: true
+    collapsed_now_or_future: "Yes"
+    visa_status: "U.S. citizen; I would need a UK Skilled Worker visa sponsored by the employer"
+    security_clearance: false
+
+citizenship:
+  countries: ["United States"]
+  previous: []
+
+preferences:
+  current_company: "Acme Labs"
+  current_occupation: "Software Engineer (part-time)"
+  willing_to_relocate: true
+
+extended:
+  further_education_plans:
+    full_time: "No further education planned"
+    internship: "I will return to school after the internship"
+
+consents:
+  background_check: true
+
+never_auto_answer:
+  - desired salary / compensation expectations

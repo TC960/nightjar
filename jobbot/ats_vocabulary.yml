@@ -1,0 +1,186 @@
+# REPORT-ONLY vocabulary for ATS keyword tailoring (docs/ats-keywords.md).
+#
+# Common screened-for tech terms. When a posting names one that your skills
+# pool (profile/skills_pool.yml) does not cover, it is reported as
+# "unmatched" in the run brief and the job's manifest so you can decide
+# whether you have it. Nothing here is ever written into a resume. To use
+# one, approve it:
+#     python -m jobbot.ats_keywords approve "<term>"
+#
+# Same flags as the pool: case_sensitive, context. A term that is also in the
+# pool (or approved) is skipped automatically, so this list may overlap it.
+version: 1
+terms:
+  - {name: Go, aliases: [Golang], case_sensitive: true, context: true}
+  - {name: Rust, case_sensitive: true}
+  - {name: Scala, case_sensitive: true}
+  - {name: Kotlin}
+  - {name: Swift, case_sensitive: true, context: true}
+  - {name: Ruby, case_sensitive: true}
+  - {name: Ruby on Rails, aliases: [Rails]}
+  - {name: PHP}
+  - {name: C#}
+  - {name: .NET}
+  - {name: Haskell}
+  - {name: Elixir}
+  - {name: OCaml}
+  - {name: Perl, case_sensitive: true}
+  - {name: MATLAB}
+  - {name: Julia, case_sensitive: true, context: true}
+  - {name: Bash}
+  - {name: shell scripting}
+  - {name: HTML}
+  - {name: CSS}
+  - {name: Tailwind}
+  - {name: Vue, aliases: [Vue.js], case_sensitive: true}
+  - {name: Angular, case_sensitive: true}
+  - {name: Svelte}
+  - {name: Redux}
+  - {name: React Native}
+  - {name: Django}
+  - {name: Spring Boot}
+  - {name: GraphQL}
+  - {name: gRPC}
+  - {name: Protobuf, aliases: [protocol buffers]}
+  - {name: microservices}
+  - {name: distributed systems}
+  - {name: system design}
+  - {name: Kafka}
+  - {name: RabbitMQ}
+  - {name: Redis}
+  - {name: Elasticsearch}
+  - {name: OpenSearch}
+  - {name: Cassandra}
+  - {name: DynamoDB}
+  - {name: MySQL}
+  - {name: SQLite}
+  - {name: Snowflake, case_sensitive: true}
+  - {name: BigQuery}
+  - {name: Redshift}
+  - {name: ClickHouse}
+  - {name: dbt, case_sensitive: true}
+  - {name: Airflow}
+  - {name: Dagster}
+  - {name: ETL}
+  - {name: data pipelines, aliases: [data pipeline]}
+  - {name: data warehousing, aliases: [data warehouse]}
+  - {name: data modeling}
+  - {name: Hadoop}
+  - {name: Hive, case_sensitive: true}
+  - {name: Flink}
+  - {name: Terraform}
+  - {name: Pulumi}
+  - {name: CloudFormation}
+  - {name: Ansible}
+  - {name: Helm, case_sensitive: true}
+  - {name: Azure}
+  - {name: serverless}
+  - {name: Jenkins}
+  - {name: GitHub Actions}
+  - {name: GitHub}
+  - {name: GitLab}
+  - {name: CircleCI}
+  - {name: Prometheus}
+  - {name: Grafana}
+  - {name: Datadog}
+  - {name: OpenTelemetry}
+  - {name: observability}
+  - {name: Bazel}
+  - {name: CMake}
+  - {name: LLVM}
+  - {name: RTOS}
+  - {name: FPGA}
+  - {name: Verilog}
+  - {name: ROS, case_sensitive: true}
+  - {name: iOS, case_sensitive: true}
+  - {name: Android}
+  - {name: Unity, case_sensitive: true, context: true}
+  - {name: Unreal Engine}
+  - {name: JAX, case_sensitive: true}
+  - {name: Keras}
+  - {name: XGBoost}
+  - {name: LightGBM}
+  - {name: Ray, case_sensitive: true, context: true}
+  - {name: Kubeflow}
+  - {name: SageMaker}
+  - {name: Vertex AI}
+  - {name: TensorRT}
+  - {name: Triton, case_sensitive: true}
+  - {name: DeepSpeed}
+  - {name: MLOps}
+  - {name: reinforcement learning}
+  - {name: RLHF}
+  - {name: computer vision}
+  - {name: diffusion models}
+  - {name: recommender systems, aliases: [recommendation systems]}
+  - {name: embeddings}
+  - {name: vector databases, aliases: [vector database, vector DB]}
+  - {name: fine-tuning, aliases: [fine tuning, finetuning]}
+  - {name: prompt engineering}
+  - {name: evals, aliases: [LLM evaluation, model evaluation]}
+  - {name: feature engineering}
+  - {name: time series}
+  - {name: A/B testing}
+  - {name: experimentation}
+  - {name: causal inference}
+  - {name: Bayesian}
+  - {name: data visualization}
+  - {name: Tableau}
+  - {name: Power BI}
+  - {name: Looker}
+  - {name: Excel, case_sensitive: true}
+  - {name: data structures}
+  - {name: algorithms}
+  - {name: object-oriented programming, aliases: [OOP]}
+  - {name: Jira}
+  - {name: Figma}
+  - {name: OAuth}
+  - {name: Pytest}
+  - {name: Jest, case_sensitive: true}
+  - {name: Cypress, case_sensitive: true}
+  - {name: Supabase}
+  - {name: Vercel}
+  - {name: Celery}
+  - {name: OpenAI, case_sensitive: true}
+  - {name: Anthropic, case_sensitive: true}
+  - {name: Gemini, case_sensitive: true}
+  - {name: Llama, case_sensitive: true}
+  # --- common terms many pools also carry (skipped when your pool has them)
+  - {name: Python, aliases: [Python3, Python 3]}
+  - {name: TypeScript}
+  - {name: JavaScript, aliases: [ECMAScript]}
+  - {name: SQL}
+  - {name: Java, case_sensitive: true}
+  - {name: C++, aliases: [Cpp]}
+  - {name: C, case_sensitive: true, context: true}
+  - {name: R, case_sensitive: true, context: true}
+  - {name: React, aliases: [React.js, ReactJS], case_sensitive: true}
+  - {name: Next.js, aliases: [NextJS, Next JS]}
+  - {name: Node.js, aliases: [NodeJS, Node JS]}
+  - {name: FastAPI}
+  - {name: Flask, case_sensitive: true}
+  - {name: REST APIs, aliases: [REST API, RESTful APIs, RESTful API, RESTful], case_sensitive: true}
+  - {name: Machine Learning, aliases: [ML]}
+  - {name: Deep Learning}
+  - {name: PyTorch}
+  - {name: TensorFlow}
+  - {name: scikit-learn, aliases: [sklearn, scikit learn, Scikit-Learn]}
+  - {name: Hugging Face, aliases: [HuggingFace]}
+  - {name: LLMs, aliases: [LLM, large language models, large language model]}
+  - {name: RAG, aliases: [retrieval-augmented generation, retrieval augmented generation]}
+  - {name: LangChain}
+  - {name: NLP, aliases: [natural language processing]}
+  - {name: CUDA}
+  - {name: AWS, aliases: [Amazon Web Services]}
+  - {name: GCP, aliases: [Google Cloud, Google Cloud Platform]}
+  - {name: Docker}
+  - {name: Kubernetes, aliases: [K8s]}
+  - {name: CI/CD, aliases: [CI / CD, continuous integration]}
+  - {name: Git}
+  - {name: Linux}
+  - {name: Spark, aliases: [Apache Spark], case_sensitive: true, context: true}
+  - {name: Databricks}
+  - {name: PostgreSQL, aliases: [Postgres]}
+  - {name: MongoDB, aliases: [Mongo]}
+  - {name: Pandas}
+  - {name: NumPy}

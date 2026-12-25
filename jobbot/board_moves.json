@@ -1,0 +1,23 @@
+{
+  "_comment": "Boards that moved ATS: '<kind>:<old slug>' -> '<kind>:<new slug>' (gh=Greenhouse, lv=Lever, as=Ashby). Discovery drops the old slug and crawls the new one. Verified 2026-09-27: each old slug 404'd twice that day and again on a slow recheck; the new board answered with open roles under the same company (same slug on another ATS, or the ATS link on the company careers page). Read by board_discovery.moves().",
+  "moves": {
+    "as:atomicsemi": "as:fab2",
+    "as:conductorone": "as:c1",
+    "as:dosespot": "as:interrahealth",
+    "as:latitude": "gh:latitude",
+    "as:odin-dynamics": "lv:odin-dynamics",
+    "as:two-dots": "lv:twodots",
+    "gh:appliedintuition": "as:applied",
+    "gh:brooklinen": "as:brooklinen",
+    "gh:fireworksai": "as:fireworks",
+    "gh:forerunner": "as:forerunner",
+    "gh:maintainx": "as:maintainx",
+    "gh:matx": "as:matx",
+    "gh:reach": "as:reach",
+    "gh:underdogfantasy": "gh:underdog",
+    "lv:attentive": "gh:attentive",
+    "lv:inductiveautomation": "as:inductive-automation-llc",
+    "lv:regalvoice": "lv:regal.ai",
+    "lv:sanctuary": "as:sanctuary"
+  }
+}

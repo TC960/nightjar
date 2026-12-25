@@ -1,0 +1,14 @@
+# Nightjar runtime dependencies. Install into the repo's venv:
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+requests>=2.31,<3           # public ATS / Workday / feed APIs, Telegram Bot API
+python-dotenv>=1.0,<2       # loads .env
+PyYAML>=6.0,<7              # profile/answers.yml, search.yml, skills pool/core
+openpyxl>=3.1,<4            # tracker xlsx, DOL LCA disclosure workbooks (company_universe)
+anthropic>=0.68,<1.7        # ranking, drop review and resume tailoring (Message Batches API)
+claude-agent-sdk==0.2.158   # orchestrator agent sessions (jobbot/orchestrator/agents.py)
+
+# Not pip packages, needed only by the features named:
+#   pdftotext (poppler: `brew install poppler`)   reading resumes (jobbot/resume_text.py)
+#   latexmk (a TeX distribution, e.g. MacTeX)      resume keyword tailoring (docs/ats-keywords.md)
+#   Claude Code CLI, signed in                     agent sessions (docs/overnight-setup.md)
+#   BrowserOS neo                                  the apply workers' browser (docs/overnight-setup.md)

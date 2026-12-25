@@ -1,0 +1,199 @@
+# answers.yml: every fact a job application can ask about you.
+#
+# THIS FILE IS A FICTIONAL EXAMPLE ("Alex Rivera": a U.S. citizen finishing a
+# computer science degree, looking for new-grad roles and internships in the
+# US). Copy profile.example/ to profile/ and replace every value with your own;
+# the /onboard questionnaire (ONBOARDING.md) asks every question below.
+# profile/ is gitignored; never commit it.
+#
+# Agents fill forms ONLY from this file and free_text_answers.md. A question
+# this file cannot answer parks the application for you; nothing is guessed.
+# A key you leave out (or set to ~) means "unknown", never "No".
+
+identity:
+  first_name: "Alex"
+  middle_name: "Jordan"                # "" when you have none
+  last_name: "Rivera"
+  full_name: "Alex Jordan Rivera"      # wherever ONE field holds the whole name
+  legal_full_name: "Alex Jordan Rivera"
+  preferred_name: "Alex"
+  email: "alex.rivera@example.com"     # what applications use
+  email_edu: "arivera@example.edu"     # optional school address; form_lint accepts either
+  phone: "+1 (555) 010-0123"
+  phone_digits: "5550100123"           # for boxes that refuse punctuation
+  address_line_1: "100 Example Street"
+  address_line_2: "Apt 4"
+  postal_code: "98101"
+  location_city: "Seattle"
+  location_state: "WA"
+  location_country: "United States"
+  linkedin: "https://www.linkedin.com/in/example-alex-rivera"
+  github: "https://github.com/example-alex"
+  website: "https://example.com"
+
+education:
+  # The school as applicant-tracking systems spell it in their school
+  # picklists ("University of Texas - Austin", not "UT Austin"):
+  # an autocomplete only matches its own spelling, and a near miss lands as
+  # "Other" or as a different campus.
+  school: "Example State University"
+  school_aliases: ["ESU", "Example State"]   # other spellings to search a picklist with
+  degree: "Bachelor of Science"
+  degree_level: "Bachelor's"
+  major: "Computer Science"
+  major_second: ""                     # a declared second major, if any
+  minor: ""
+  # The ONE field of study for a form with a single box or dropdown.
+  field_of_study_single: "Computer Science"
+  # A dropdown without that takes the first of these it offers. Never "Other".
+  field_of_study_fallbacks: ["Computer Science", "Computer Engineering", "Software Engineering", "Engineering", "Mathematics"]
+  gpa: "3.70"
+  gpa_scale: "4.0"
+  # Degree START: forms ask "From" / "Start date" for the education entry. The
+  # same for every application profile; only the END date changes with one.
+  start_month: "August"
+  start_year: "2024"
+  # Planned degree END. search.yml application_profiles says which date each
+  # kind of application states; each must match the resume it uploads.
+  graduation_month: "December"
+  graduation_year: "2027"
+  earliest_graduation: ""              # only if you could finish earlier; "" = the date above
+  currently_enrolled: true
+  high_school: "Example High School"
+  high_school_graduation_year: "2024"
+
+# One block per country you apply in (the keys of search.yml `countries`).
+# These drive the form answers AND the pre-submit check (form_lint).
+work_authorization:
+  US:
+    status: "citizen"                  # citizen | permanent_resident | student_visa | work_visa | other
+    visa_type: ""                      # F-1, J-1, H-1B, ... when status is a visa
+    citizen: true
+    permanent_resident: false
+    authorized_to_work: true           # "Are you legally authorized to work in the US?"
+    authorized_any_employer: true      # "...for any employer / without restriction?" Yes reads as citizen or green card
+    require_sponsorship_now: false
+    require_sponsorship_future: false
+    collapsed_now_or_future: "No"      # one question covering "now or in the future"
+    visa_status: "U.S. citizen; no visa sponsorship required"   # free-text status boxes, word for word
+    temporary_authorization:           # OPT, CPT, a graduate visa... (none for a citizen)
+      type: ""
+      holds_now: false                 # never claim it is held now when it is not
+      expected_at_start: false
+    security_clearance: false          # holds an active clearance
+    clearance_eligible: true           # "able to obtain a clearance?"
+    us_person: true                    # ITAR / EAR "U.S. person" (citizen, green card, asylee, refugee)
+    export_license_required: false     # would the employer need an export license to employ you?
+    active_immigration_case: false     # a pending green-card / immigration petition
+    ever_held_j1: false
+    ever_held_h1b: false
+
+citizenship:
+  countries: ["United States"]         # every citizenship you hold now
+  previous: []                         # citizenships you used to hold
+
+# Facts per kind of application (graduation date stated, start date, resume)
+# live in search.yml application_profiles. These are the cross-profile ones.
+availability:
+  earliest_full_time_start: "January 2028"   # ONLY for "the earliest you could start full-time"
+  schedule_preference: "Full-time, standard weekday hours"
+
+# Voluntary self-identification. A decline option is always allowed.
+demographics:
+  gender: "Decline to self-identify"
+  pronouns: ""                         # "" = leave blank
+  transgender: "Decline to self-identify"
+  sexual_orientation: "Decline to self-identify"
+  ethnicity: "Decline to self-identify"          # broad (EEO-1) categories
+  ethnicity_detailed: []                         # granular checkboxes, if any
+  hispanic_or_latino: "Decline to self-identify"
+  veteran_status: "I am not a protected veteran"
+  disability_status: "Decline to self-identify"
+
+background:
+  over_18: true
+  convicted_of_felony: false
+  convicted_of_any_crime: false        # "any crime" includes misdemeanors
+  diversion_program: false             # deferred adjudication, diversion, pending charges
+  previously_employed_here: false      # agents still check the company against your resume roles
+  previously_applied_here: false       # agents still check the ledger (sent.jsonl) for this company
+  non_compete: false
+  nda_or_non_solicit: false
+  can_provide_references: true         # reference names and contacts are never auto-filled
+  government_employee_ever: false
+  relatives_at_employers: []           # companies where a relative works; anywhere else: No
+  related_to_government_official: false
+  outside_business: false
+  owns_related_ip: false               # inventions / IP you own that relate to the work
+  conflicts_of_interest: false         # investments or other interests in the employer or rivals
+  able_to_perform_duties: true         # "with or without reasonable accommodation"
+  needs_assessment_accommodation: false
+
+academics:
+  # Two questions, never one: "awarded?" and "received / accepted?". Read the verb.
+  scholarships:
+    - {name: "Example State Merit Scholarship", year: "2024", awarded: true, accepted: true}
+  standardized_tests:
+    SAT: {taken: false}
+    ACT: {taken: true, score: "32"}
+  hackathon_wins: ["Example Hacks 2025, first place (Pocket Tutor)"]
+
+preferences:
+  current_company: ""                  # empty = not employed now. A FINISHED internship is NOT current.
+  current_occupation: "Student"
+  current_title: ""                    # job title at current_company; "" when not employed
+  how_did_you_hear: "Company careers page"
+  how_did_you_hear_fallbacks: ["Company website", "Job board", "Online search"]   # when the default is not an option
+  preferred_locations: ["Seattle, WA", "Portland, OR", "Denver, CO", "Remote (US)"]  # ranked
+  work_arrangement: ["Onsite", "Hybrid", "Remote"]   # all acceptable, most preferred first
+  willing_to_relocate: true
+  relocation_timeline: "By the start date"
+  onsite_five_days_per_week: true
+  six_day_work_weeks: false
+  nights_and_weekends: true            # "occasionally, when the work needs it"
+  open_to_travel: true
+  travel_max_percent: "25%"
+  sms_opt_in: false
+  # The order to list your roles when a form asks for work experience
+  # (employer names as on your resume). Omit to keep resume order.
+  experience_priority: ["Example Analytics Co.", "Example State ML Lab"]
+  # "Which area interests you most?" ranking forms, most preferred first.
+  engineering_area_ranking: ["Backend", "Machine learning", "Data infrastructure", "Full stack", "Frontend"]
+  self_ratings: {Python: 4, SQL: 4, TypeScript: 3, Java: 2}   # 1-5, for "rate yourself" questions
+  # Salary is never typed by an agent unless this policy covers the case.
+  salary_policy:
+    posted_range_single_value: "park"  # park | midpoint: a one-number box when the posting states a range
+    range_field: "park"                # park | posted_range: separate min/max boxes take the posted range
+    bucket_dropdown: "park"            # park | policy_value: the bucket holding the single value above
+    never_above_posted_max: true
+    no_posted_range: "park"            # a REQUIRED salary field with no posted range parks; optional ones stay blank
+
+# Free-form facts some forms ask for. Leave a key out rather than guess.
+extended:
+  languages: ["English (native)", "Spanish (conversational)"]
+  notice_period: "Two weeks"
+  hobbies: "Hiking, trail running and building small tools for my hiking club"
+  further_education_plans:
+    full_time: "No further education planned"
+    internship: "I will return to school to finish my degree after the internship"
+
+# Consents a form asks for beyond the portal's own terms. true / false is your
+# recorded decision; a consent with no key (or ~) parks the job for you.
+consents:
+  background_check: true
+  ai_resume_screening: true            # "may we use AI to screen your application?"
+  data_processing_acknowledgement: true
+  arbitration_agreement: false
+  ai_interview_notetaker: false        # "may an AI notetaker join your interviews?"
+  application_pledges: true            # "I certify this application is accurate and complete"
+  completed_application_myself: ~      # "I certify I completed this myself": an agent filled it, so you decide
+
+# Questions an agent must NEVER answer, even when it could guess. A required
+# one parks the application for you.
+never_auto_answer:
+  - desired salary / compensation expectations (unless salary_policy covers a posted range)
+  - current or past pay
+  - offer deadlines and other offers in process
+  - reference names and contact details
+  - date of birth
+  - anything asking for a password, SSN, national insurance number or bank details

@@ -1,0 +1,69 @@
+# TEST FIXTURE (tests/profiles.py): a fictional F-1 student in the US, US only.
+# Needs no sponsorship to start (expects OPT, does not hold it yet) and H-1B
+# sponsorship afterwards. Tests use it for the sponsorship screen, the
+# "now or in the future" answers and the OPT wording check.
+
+identity:
+  first_name: "Sam"
+  middle_name: ""
+  last_name: "Taylor"
+  full_name: "Sam Taylor"
+  legal_full_name: "Sam Taylor"
+  preferred_name: "Sam"
+  email: "sam.taylor@example.com"
+  phone: "+1 (555) 010-0456"
+  phone_digits: "5550100456"
+  location_city: "Austin"
+  location_state: "TX"
+  location_country: "United States"
+  linkedin: "https://www.linkedin.com/in/example-sam-taylor"
+  github: "https://github.com/example-sam"
+
+education:
+  school: "Example Tech University"
+  degree: "Bachelor of Science"
+  major: "Computer Engineering"
+  field_of_study_single: "Computer Engineering"
+  field_of_study_fallbacks: ["Computer Engineering", "Electrical Engineering", "Computer Science", "Engineering"]
+  start_month: "August"
+  start_year: "2024"
+  graduation_month: "May"
+  graduation_year: "2028"
+  currently_enrolled: true
+
+work_authorization:
+  US:
+    status: "student_visa"
+    visa_type: "F-1"
+    citizen: false
+    permanent_resident: false
+    authorized_to_work: true
+    authorized_any_employer: false
+    require_sponsorship_now: false
+    require_sponsorship_future: true
+    collapsed_now_or_future: "Yes"
+    visa_status: "F-1 student, not yet on OPT; I expect to work on OPT after graduating and will then need H-1B sponsorship"
+    temporary_authorization: {type: "OPT", holds_now: false, expected_at_start: true}
+    security_clearance: false
+    clearance_eligible: false
+    us_person: false
+
+citizenship:
+  countries: ["Canada"]
+  previous: []
+
+preferences:
+  current_company: ""
+  current_occupation: "Student"
+  willing_to_relocate: true
+
+extended:
+  further_education_plans:
+    full_time: "No further education planned"
+    internship: "I will return to school after the internship"
+
+consents:
+  background_check: true
+
+never_auto_answer:
+  - desired salary / compensation expectations

@@ -1,0 +1,38 @@
+{
+  "_meta": {
+      "why": "Big employers on their own careers sites. Discovery used to drop every job not on Greenhouse/Ashby/Lever/Workday/WaaS, so none of these ever reached ranking (2026-11-04: the big tech companies were missing). Their jobs are now kept, ranked and shown to the candidate to apply to themselves, except where `auto_apply` gives the site a worker.",
+      "h1b": "h1b_lca_level12 = certified H-1B LCAs at wage level I-II in tech occupations, Oct 2025 - Jun 2026 (jobbot/company_universe.json, docs/company-universe.md). Level I-II is new-grad pay, so it is evidence they sponsor new grads.",
+      "hosts": "Apply-link hostnames seen in the Simplify feeds 2026-11-04, checked by a research pass (scratch notes, not kept). Matched exactly or as a parent domain. An entry with a path ('jobs.smartrecruiters.com/LinkedIn3') matches only that path prefix on that host, and is checked BEFORE the applyable/known portals, so a big name on a shared ATS host is not swallowed by it.",
+      "add": "Add an entry with a unique `portal` key and its hosts. Never add a host an applyable portal already owns.",
+      "auto_apply": "true gives the site a nightly worker, and needs docs/playbooks/<playbook> on disk and a budget. Google runs as a hand-off (`handoff`): the worker fills, the candidate submits.",
+      "skipped": "None on sponsorship: only a posting's own text can rule a job out on sponsorship (2026-09-22), so the ranker reads each posting. IBM, Shopify and MathWorks were skipped on 2026-11-04 from an unsourced or company-level claim and restored 2026-11-05. Adobe, NVIDIA, Salesforce, Intel, Visa, Cisco, BlackRock, Snap (Workday), Spotify (Lever), Airbnb, Jane Street, Coinbase, Stripe (Greenhouse) are applyable and do not belong here.",
+      "profiles": "Every big-name site that auto-applies takes the application profiles in its `profiles` list only (apply.build_slices); full_time here, so internship rows at these companies are skipped."
+  },
+  "companies": [
+    {"company": "Amazon", "portal": "amazon", "hosts": ["amazon.jobs"], "h1b_lca_level12": 9018, "auto_apply": true, "playbook": "amazon.md", "budget": [4, 10], "profiles": ["full_time"]},
+    {"company": "Google", "portal": "google", "hosts": ["google.com", "careers.google.com"], "h1b_lca_level12": 2662, "auto_apply": true, "playbook": "google.md", "budget": [2, 3], "handoff": "Google: the profile attestation, privacy consent and the 3-per-30-days pick are the candidate's", "profiles": ["full_time"]},
+    {"company": "Microsoft", "portal": "microsoft", "hosts": ["apply.careers.microsoft.com", "jobs.careers.microsoft.com", "careers.microsoft.com"], "h1b_lca_level12": 1991, "auto_apply": true, "playbook": "microsoft.md", "budget": [4, 10], "profiles": ["full_time"]},
+    {"company": "Meta", "portal": "meta", "hosts": ["metacareers.com"], "h1b_lca_level12": 1830, "auto_apply": true, "playbook": "meta.md", "budget": [5, 12], "profiles": ["full_time"]},
+    {"company": "Goldman Sachs", "portal": "goldman", "hosts": ["higher.gs.com", "hdpc.fa.us2.oraclecloud.com"], "h1b_lca_level12": 546},
+    {"company": "IBM", "portal": "ibm", "hosts": ["careers.ibm.com", "ibmglobal.avature.net"], "h1b_lca_level12": 526},
+    {"company": "Apple", "portal": "apple", "hosts": ["jobs.apple.com"], "h1b_lca_level12": 451},
+    {"company": "TikTok", "portal": "tiktok", "hosts": ["lifeattiktok.com", "careers.tiktok.com", "careers.tiktokusds.com"], "h1b_lca_level12": 302},
+    {"company": "ByteDance", "portal": "bytedance", "hosts": ["jobs.bytedance.com"], "h1b_lca_level12": 287},
+    {"company": "Tesla", "portal": "tesla", "hosts": ["tesla.com"], "h1b_lca_level12": 273},
+    {"company": "JPMorgan Chase", "portal": "jpmorgan", "hosts": ["jpmc.fa.oraclecloud.com"], "h1b_lca_level12": 166},
+    {"company": "PayPal", "portal": "paypal", "hosts": ["paypal.eightfold.ai"], "h1b_lca_level12": 149},
+    {"company": "Citadel", "portal": "citadel", "hosts": ["citadel.com/careers"], "h1b_lca_level12": 132},
+    {"company": "Qualcomm", "portal": "qualcomm", "hosts": ["qualcomm.eightfold.ai"], "h1b_lca_level12": 125},
+    {"company": "Citadel Securities", "portal": "citadel_securities", "hosts": ["citadelsecurities.com"], "h1b_lca_level12": 115},
+    {"company": "Wayfair", "portal": "wayfair", "hosts": ["wayfair.com/careers"], "h1b_lca_level12": 109},
+    {"company": "LinkedIn", "portal": "linkedin", "hosts": ["jobs.smartrecruiters.com/LinkedIn3"], "h1b_lca_level12": 107},
+    {"company": "MathWorks", "portal": "mathworks", "hosts": ["mathworks.com/company/jobs"], "h1b_lca_level12": 104},
+    {"company": "Netflix", "portal": "netflix", "hosts": ["explore.jobs.netflix.net", "jobs.netflix.com"], "h1b_lca_level12": 94},
+    {"company": "American Express", "portal": "amex", "hosts": ["egug.fa.us2.oraclecloud.com", "aexp.eightfold.ai"], "h1b_lca_level12": 91},
+    {"company": "Oracle", "portal": "oracle", "hosts": ["eeho.fa.us2.oraclecloud.com"], "h1b_lca_level12": 73},
+    {"company": "Uber", "portal": "uber", "hosts": ["iaziqy.fa.ocs.oraclecloud.com", "university-uber.icims.com"], "h1b_lca_level12": 61},
+    {"company": "Bloomberg", "portal": "bloomberg", "hosts": ["bloomberg.avature.net"], "h1b_lca_level12": 60},
+    {"company": "Two Sigma", "portal": "twosigma", "hosts": ["careers.twosigma.com", "twosigma.avature.net"], "h1b_lca_level12": 55},
+    {"company": "Shopify", "portal": "shopify", "hosts": ["shopify.com/careers"], "h1b_lca_level12": 17}
+  ]
+}

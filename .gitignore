@@ -1,0 +1,12 @@
+# Your facts. Never committed: copy profile.example/ to profile/ (ONBOARDING.md does this).
+profile/
+.env
+service_account.json
+# Run state, applications, resumes, caches
+out/
+data/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.claude/settings.local.json

@@ -1,0 +1,22 @@
+# TEST FIXTURE: see answers.yml. US: new-grad roles and internships; UK: new-grad only.
+countries:
+  US:
+    job_types: [newgrad, internship]
+    role_domains: [SWE, AI, DSAE]
+  UK:
+    job_types: [newgrad]
+    role_domains: [SWE, AI, DSAE]
+
+application_profiles:
+  full_time:
+    expected_graduation: "December 2027"
+    returning_to_school: false
+    start_date: "February 2028"
+    resume_pdf: "resumes/resume.pdf"
+  internship:
+    expected_graduation: "December 2027"
+    returning_to_school: true
+    start_date: "Summer 2027"
+    resume_pdf: "resumes/resume-intern.pdf"
+
+apply_profiles: [full_time, internship]
